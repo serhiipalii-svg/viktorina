@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Потужний Дроп — Українські легенди</title>
+<style>
+:root{--gold:#ffd34d;--gold2:#e89112;--night:#080d18;--panel:#142137}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#704516 0%,#21192a 43%,#070b14 100%)}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 5%;background:#080d18ed;border-bottom:1px solid #ffc64c66;backdrop-filter:blur(10px)}
+.brand{font-size:clamp(18px,3vw,27px);font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:0 2px #703800}
+.brand span{color:white}
+.balance{padding:10px 17px;border:1px solid var(--gold);border-radius:25px;background:#241b0e;color:#ffe28c;font-weight:bold;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:25px 18px 55px}
+.hero{min-height:calc(100vh - 75px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.crown{font-size:60px;filter:drop-shadow(0 0 14px #ffc52b)}
+h1{font-size:clamp(43px,8vw,84px);line-height:.95;margin:10px 0;color:var(--gold);text-shadow:0 5px #713900,0 0 25px #ffb30088}
+h1 span{display:block;color:#fff;font-size:.72em}
+.tagline{margin:24px 0 30px;font-weight:900;letter-spacing:2px}
+button{cursor:pointer;font:inherit;transition:.15s}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.primary{border:0;border-radius:40px;padding:16px 30px;background:linear-gradient(#fff17b,#ffc21b 65%,#e58a00);color:#211300;font-size:18px;font-weight:1000;box-shadow:0 5px #8a4c00,0 0 24px #ffca3c77}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.secondary,.choose{border:1px solid #ffc94a;border-radius:28px;padding:12px 20px;background:#38270d;color:#ffe28c;font-weight:bold}
+.secondary:hover,.choose:hover{background:#63440f}
+.home-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.small{color:#d3c098;font-size:13px;line-height:1.55;max-width:700px;margin-top:27px}
+.hidden{display:none!important}
+h2{text-align:center;color:var(--gold);font-size:clamp(27px,5vw,40px);margin:12px 0}
+.sub{text-align:center;color:#d9deea;line-height:1.5;margin:0 auto 25px;max-width:760px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.back{border:1px solid #c99a40;background:#161d2a;color:#fff;border-radius:25px;padding:10px 17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:linear-gradient(145deg,#1c2a40,#101522);border:1px solid #d99d35;border-radius:18px;padding:20px;text-align:center;box-shadow:0 10px 25px #0008}
+.art{height:105px;display:grid;place-items:center;font-size:57px;background:radial-gradient(circle,#a66a16,#17243a 72%);border-radius:12px}
+.card h3{color:#ffda70;margin:14px 0 8px}
+.card p{color:#d5d9e2;min-height:48px;font-size:14px;line-height:1.45}
+.panel,.slot-panel{max-width:780px;margin:20px auto;padding:24px;border:2px solid #d79b32;border-radius:22px;background:linear-gradient(145deg,#17253b,#090e19);box-shadow:0 15px 45px #0009}
+.panel h2,.slot-panel h2{margin-top:0}
+.progress-wrap{height:9px;background:#080d18;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#e89112,#ffe47b);transition:width .25s}
+.progress-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#cbd2df;font-size:13px}
+.level-pill{border:1px solid #d69a35;border-radius:18px;padding:5px 11px;color:#ffe28c}
+.question{font-size:22px;text-align:center;line-height:1.45;margin:24px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{min-height:55px;border:1px solid #ffc94a;border-radius:14px;background:#38270d;color:#ffe28c;padding:12px;font-weight:bold}
+.answer:hover:not(:disabled){background:#60420e;transform:translateY(-2px)}
+.answer:disabled{opacity:1}
+.message{text-align:center;min-height:28px;margin:18px 0 10px;color:#ffe28c;font-weight:bold;line-height:1.5}
+.next{display:block;margin:10px auto 0}
+.panel-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.rewards{margin:15px auto;padding:12px;border-radius:12px;background:#080e19;border:1px solid #ffffff20;color:#d4dceb;text-align:center;font-size:13px;line-height:1.5}
+.slot-panel{text-align:center}
+.slot-cost{display:inline-block;color:#ffe28c;border:1px solid #d69a35;border-radius:20px;padding:7px 14px;margin:5px 0 12px;font-weight:bold}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;border:2px solid #b47b24;border-radius:16px;background:#050912;margin:18px 0}
+.reel{min-height:120px;display:grid;place-items:center;font-size:clamp(38px,8vw,65px);background:linear-gradient(#fff4cf,#e6c47a 15%,#fff0c4 50%,#d9b36a);border:3px solid #6f491b;border-radius:10px;text-shadow:0 1px #fff}
+.reel.spinning{animation:shine .16s infinite alternate}
+@keyframes shine{from{filter:brightness(.82)}to{filter:brightness(1.28)}}
+.fact{font-size:18px;line-height:1.5;color:#ffe28c;min-height:58px;margin:16px 0}
+.slot-note{font-size:13px;line-height:1.5;color:#d1d8e5;background:#080e19;border:1px solid #ffffff22;border-radius:12px;padding:12px;margin-top:18px}
+footer{text-align:center;color:#8d96a7;padding:25px;font-size:12px}
+@media(max-width:560px){header{padding:13px}.answers{grid-template-columns:1fr}.panel,.slot-panel{padding:16px}.reel{min-height:95px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">👑 ПОТУЖНИЙ <span>ДРОП</span></div>
+  <div class="balance">⭐ Бали: <span id="balance">0</span></div>
+</header>
+
+<main>
+
+  <section id="home" class="hero">
+    <div class="crown">👑</div>
+    <h1>ПОТУЖНИЙ <span>ДРОП</span></h1>
+    <div class="tagline">УКРАЇНСЬКІ ЛЕГЕНДИ • РІВНІ • БІЛЬШЕ БАЛІВ</div>
+
+    <div class="home-actions">
+      <button class="primary" onclick="showTopics()">ГРАТИ У ВІКТОРИНУ</button>
+      <button class="secondary" onclick="showSlots()">УВІЙТИ ДО СЛОТІВ 🎰</button>
+    </div>
+
+    <p class="small">
+      Відповідай на запитання дедалі складніших рівнів,
+      заробляй бали та витрачай їх, щоб відкривати цікаві факти
+      в тематичних барабанах.
+    </p>
+  </section>
+
+  <section id="topics" class="hidden">
+    <div class="topline">
+      <button class="back" onclick="showHome()">← На головну</button>
+      <div class="balance">⭐ Бали: <span class="score">0</span></div>
+    </div>
+
+    <h2>ОБЕРИ ТЕМУ ВІКТОРИНИ</h2>
+    <p class="sub">У кожній темі 10 запитань: від простих до складних. За кожну правильну відповідь дається дедалі більше балів.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="art">📜🌻</div>
+        <h3>Тарас Шевченко</h3>
+        <p>10 рівнів про життя, творчість та мистецтво Кобзаря.</p>
+        <button class="choose" onclick="startQuiz('shevchenko')">Почати вікторину</button>
+      </article>
+
+      <article class="card">
+        <div class="art">📚✒️</div>
+        <h3>Іван Франко</h3>
+        <p>10 рівнів про твори, біографію та діяльність Каменяра.</p>
+        <button class="choose" onclick="startQuiz('franko')">Почати вікторину</button>
+      </article>
+
+      <article class="card">
+        <div class="art">🇺🇦🛡️</div>
+        <h3>Українська історія</h3>
+        <p>10 рівнів від основ до складніших історичних дат і подій.</p>
+        <button class="choose" onclick="startQuiz('history')">Почати вікторину</button>
+      </article>
+    </div>
+
+    <div class="rewards">Бали за рівні: 10 • 15 • 20 • 25 • 30 • 35 • 40 • 45 • 50 • 60</div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topline">
+      <button class="back" onclick="showTopics()">← До тем</button>
+      <div class="balance">⭐ Бали: <span class="score">0</span></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="topicTitle">Вікторина</h2>
+      <div class="progress-line">
+        <span id="progressText">Рівень 1 з 10</span>
+        <span class="level-pill" id="levelReward">Нагорода: 10 балів</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+      <div class="message" id="message">Обери правильну відповідь!</div>
+
+      <div class="panel-actions">
+        <button id="next" class="primary next hidden" onclick="nextQuestion()">Наступний рівень →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="finish" class="hidden">
+    <div class="panel" style="text-align:center">
+      <div class="crown">🏆</div>
+      <h2>ВІКТОРИНУ ЗАВЕРШЕНО!</h2>
+      <p id="finishText"></p>
+
+      <div class="panel-actions">
+        <button class="primary" onclick="showTopics()">Ще одна вікторина</button>
+        <button class="secondary" onclick="showSlots()">Витратити бали у слотах</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="slots" class="hidden">
+    <div class="topline">
+      <button class="back" onclick="showHome()">← На головну</button>
+      <div class="balance">⭐ Бали: <span class="score">0</span></div>
+    </div>
+
+    <h2>ОБЕРИ ТЕМАТИЧНИЙ БАРАБАН</h2>
+    <p class="sub">Кожна крутка коштує 25 балів. Вона відкриє випадкову картку з новим фактом на обрану тему.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="art">📜🌻</div>
+        <h3>Тарас Шевченко</h3>
+        <p>Факти про Кобзаря, його творчість і життя.</p>
+        <button class="choose" onclick="openSlot('shevchenko')">Відкрити барабан</button>
+      </article>
+
+      <article class="card">
+        <div class="art">📚✒️</div>
+        <h3>Іван Франко</h3>
+        <p>Цікаві факти про Каменяра та його твори.</p>
+        <button class="choose" onclick="openSlot('franko')">Відкрити барабан</button>
+      </article>
+
+      <article class="card">
+        <div class="art">🛡️🇺🇦</div>
+        <h3>Українська історія</h3>
+        <p>Історичні події, постаті та символи України.</p>
+        <button class="choose" onclick="openSlot('history')">Відкрити барабан</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="slotGame" class="hidden">
+    <div class="topline">
+      <button class="back" onclick="showSlots()">← До вибору барабанів</button>
+      <div class="balance">⭐ Бали: <span class="score">0</span></div>
+    </div>
+
+    <div class="slot-panel">
+      <h2 id="slotTitle">Тарас Шевченко</h2>
+      <div class="slot-cost">Вартість крутки: 25 балів</div>
+
+      <div class="reels">
+        <div class="reel" id="reel1">📜</div>
+        <div class="reel" id="reel2">🌻</div>
+        <div class="reel" id="reel3">🇺🇦</div>
+      </div>
+
+      <button class="primary" id="spinButton" onclick="spinSlot()">КРУТИТИ — 25 БАЛІВ</button>
+
+      <div class="fact" id="fact">Натисни кнопку, щоб витратити 25 балів і відкрити випадковий факт.</div>
+      <div class="message" id="slotMessage"></div>
+
+      <div class="slot-note">
+        Крутка списує фіксовані 25 балів і відкриває випадкову інформаційну картку.
+        Вона не повертає та не нараховує бали — нові бали заробляються у вікторині.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>ПОТУЖНИЙ ДРОП • УКРАЇНСЬКІ ЛЕГЕНДИ • НАВЧАЛЬНА ГРА</footer>
+
+<script>
+const SPIN_COST = 25;
+const rewards = [10,15,20,25,30,35,40,45,50,60];
+
+let points = Number(localStorage.getItem('potuzhnyiPoints') || 0);
+let current = [];
+let index = 0;
+let earned = 0;
+let locked = false;
+let slotBusy = false;
+let activeSlot = 'shevchenko';
+
+const quizzes = {
+
+  shevchenko: {
+    title: 'Тарас Шевченко',
+    questions: [
+      {q:'У якому році народився Тарас Шевченко?',a:['1814','1840','1861','1798'],c:0},
+      {q:'У якому селі народився Шевченко?',a:['Моринці','Нагуєвичі','Кирилівка','Качанівка'],c:0},
+      {q:'Як називалася перша збірка поезій Шевченка?',a:['«Кобзар»','«Гайдамаки»','«Катерина»','«Сон»'],c:0},
+      {q:'У якому році вперше видали «Кобзар»?',a:['1840','1814','1847','1861'],c:0},
+      {q:'Хто допоміг викупити Шевченка з кріпацтва?',a:['Карл Брюллов та його однодумці','Іван Франко','Пантелеймон Куліш','Микола Костомаров'],c:0},
+      {q:'У якій академії навчався Шевченко?',a:['Петербурзькій академії мистецтв','Києво-Могилянській академії','Львівській академії','Віденській академії'],c:0},
+      {q:'Який відомий твір Шевченко написав під час подорожі Україною 1845 року?',a:['«Заповіт»','«Лісова пісня»','«Захар Беркут»','«Енеїда»'],c:0},
+      {q:'Хто написав портрет Василя Жуковського, який використали для збору коштів на викуп Шевченка?',a:['Карл Брюллов','Ілля Рєпін','Іван Айвазовський','Тарас Шевченко'],c:0},
+      {q:'У якому році Шевченка заарештували та відправили на заслання?',a:['1847','1838','1857','1861'],c:0},
+      {q:'Який мистецький фах, крім літератури, здобув Шевченко?',a:['Гравер','Архітектор','Композитор','Скульптор'],c:0}
+    ]
+  },
+
+  franko: {
+    title: 'Іван Франко',
+    questions: [
+      {q:'У якому році народився Іван Франко?',a:['1856','1814','1876','1905'],c:0},
+      {q:'У якому селі народився Франко?',a:['Нагуєвичі','Моринці','Криворівня','Пилиповичі'],c:0},
+      {q:'Як називають Івана Франка за його відомим твором?',a:['Каменяр','Кобзар','Байкар','Лицар'],c:0},
+      {q:'Яку повість Франко написав про боротьбу громади з монгольською навалою?',a:['«Захар Беркут»','«Кайдашева сім’я»','«Чорна рада»','«Тигролови»'],c:0},
+      {q:'Який твір Франка є поемою про біблійного пророка?',a:['«Мойсей»','«Каменярі»','«Лис Микита»','«Украдене щастя»'],c:0},
+      {q:'У якому університеті Франко навчався у Львові?',a:['Львівському університеті','Одеському університеті','Харківському університеті','Київському університеті'],c:0},
+      {q:'Який журнал Франко видавав разом з однодумцями у 1878 році?',a:['«Громадський друг»','«Основа»','«Киевская старина»','«Дзвін» (1900)'],c:0},
+      {q:'У якому році було вперше надруковано поему «Мойсей»?',a:['1905','1883','1878','1916'],c:0},
+      {q:'У якому місті Франко здобув докторський ступінь з філософії?',a:['Відень','Прага','Краків','Женева'],c:0},
+      {q:'Який із цих творів є твором Івана Франка для дітей про хитру лисицю?',a:['«Фарбований Лис»','«Муха-цокотуха»','«Пан Коцький»','«Коза-Дереза»'],c:0}
+    ]
+  },
+
+  history: {
+    title: 'Українська історія',
+    questions: [
+      {q:'Яке місто є столицею України?',a:['Київ','Львів','Одеса','Дніпро'],c:0},
+      {q:'Коли Україна проголосила незалежність?',a:['24 серпня 1991 року','1 грудня 1991 року','28 червня 1996 року','16 липня 1990 року'],c:0},
+      {q:'Коли відбувся Всеукраїнський референдум на підтвердження незалежності?',a:['1 грудня 1991 року','24 серпня 1991 року','22 січня 1919 року','28 червня 1996 року'],c:0},
+      {q:'У якому році було ухвалено Конституцію України?',a:['1996','1991','2004','1989'],c:0},
+      {q:'Хто був гетьманом Війська Запорозького під час повстання 1648 року?',a:['Богдан Хмельницький','Іван Мазепа','Пилип Орлик','Петро Дорошенко'],c:0},
+      {q:'У якому році традиційно датують хрещення Русі за князя Володимира?',a:['988','882','1019','1240'],c:0},
+      {q:'Коли було проголошено Акт Злуки УНР і ЗУНР?',a:['22 січня 1919 року','22 січня 1918 року','24 серпня 1991 року','1 листопада 1918 року'],c:0},
+      {q:'Хто є автором Конституції Пилипа Орлика, укладеної 1710 року?',a:['Пилип Орлик','Іван Мазепа','Богдан Хмельницький','Петро Сагайдачний'],c:0},
+      {q:'Який Універсал Центральної Ради проголосив незалежність УНР?',a:['Четвертий Універсал','Перший Універсал','Другий Універсал','Третій Універсал'],c:0},
+      {q:'Яка битва 1659 року стала відомою перемогою козацького війська над московським?',a:['Конотопська битва','Берестецька битва','Батозька битва','Жовтоводська битва'],c:0}
+    ]
+  }
+};
+
+// Перемішуємо варіанти відповідей під час кожного проходження.
+function shuffleQuestionOptions(question) {
+  const pairs = question.a.map((answer, i) => ({
+    answer,
+    correct: i === question.c
+  }));
+
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+
+  return {
+    q: question.q,
+    a: pairs.map(p => p.answer),
+    c: pairs.findIndex(p => p.correct)
+  };
+}
+
+const slotData = {
+
+  shevchenko: {
+    title:'Тарас Шевченко',
+    symbols:['📜','🌻','🖋️','🇺🇦','📖'],
+    facts:[
+      'Тарас Шевченко народився 9 березня 1814 року в селі Моринці.',
+      'Перше видання «Кобзаря» вийшло друком у 1840 році.',
+      'Шевченко був не лише поетом, а й талановитим художником та гравером.',
+      'У 1838 році Шевченка викупили з кріпацтва.',
+      'Поему «Гайдамаки» було видано окремою книжкою у 1841 році.'
+    ]
+  },
+
+  franko: {
+    title:'Іван Франко',
+    symbols:['📚','✒️','⛰️','🦅','🌿'],
+    facts:[
+      'Іван Франко народився 27 серпня 1856 року в Нагуєвичах.',
+      'Івана Франка часто називають Каменярем.',
+      'Повість «Захар Беркут» була написана у 1882 році.',
+      'Поема «Мойсей» побачила світ у 1905 році.',
+      'Франко писав поезію, прозу, драматичні твори та наукові праці.'
+    ]
+  },
+
+  history: {
+    title:'Українська історія',
+    symbols:['🇺🇦','🌾','🛡️','🏰','⭐'],
+    facts:[
+      'Україна проголосила незалежність 24 серпня 1991 року.',
+      '1 грудня 1991 року відбувся Всеукраїнський референдум.',
+      'Конституцію України ухвалили 28 червня 1996 року.',
+      'Акт Злуки УНР і ЗУНР проголосили 22 січня 1919 року.',
+      'Конституцію Пилипа Орлика уклали у 1710 році.'
+    ]
+  }
+
+};
+
+function updateBalance() {
+  document.getElementById('balance').textContent = points;
+
+  document.querySelectorAll('.score').forEach(e => {
+    e.textContent = points;
+  });
+
+  localStorage.setItem('potuzhnyiPoints', String(points));
+}
+
+function hideAll() {
+  ['home','topics','quiz','finish','slots','slotGame'].forEach(id =>
+    document.getElementById(id).classList.add('hidden')
+  );
+
+  window.scrollTo(0,0);
+}
+
+function showHome() {
+  hideAll();
+  document.getElementById('home').classList.remove('hidden');
+  updateBalance();
+}
+
+function showTopics() {
+  hideAll();
+  document.getElementById('topics').classList.remove('hidden');
+  updateBalance();
+}
+
+function showSlots() {
+  hideAll();
+  document.getElementById('slots').classList.remove('hidden');
+  updateBalance();
+}
+
+function startQuiz(key) {
+  current = quizzes[key].questions.map(shuffleQuestionOptions);
+  index = 0;
+  earned = 0;
+
+  document.getElementById('topicTitle').textContent = quizzes[key].title;
+
+  hideAll();
+  document.getElementById('quiz').classList.remove('hidden');
+
+  renderQuestion();
+  updateBalance();
+}
+
+function renderQuestion() {
+  locked = false;
+
+  const item = current[index];
+  const reward = rewards[index];
+
+  document.getElementById('progressText').textContent =
+    `Рівень ${index+1} з ${current.length}`;
+
+  document.getElementById('levelReward').textContent =
+    `Нагорода: ${reward} балів`;
+
+  document.getElementById('progressBar').style.width =
+    `${(index/current.length)*100}%`;
+
+  document.getElementById('question').textContent = item.q;
+  document.getElementById('message').textContent =
+    'Обери правильну відповідь!';
+
+  document.getElementById('next').classList.add('hidden');
+
+  const box = document.getElementById('answers');
+  box.innerHTML = '';
+
+  item.a.forEach((answer,i) => {
+    const b = document.createElement('button');
+
+    b.className = 'answer';
+    b.textContent = answer;
+    b.onclick = () => checkAnswer(i);
+
+    box.appendChild(b);
+  });
+}
+
+function checkAnswer(choice) {
+  if (locked) return;
+
+  locked = true;
+
+  const item = current[index];
+  const buttons = [...document.querySelectorAll('.answer')];
+
+  buttons.forEach((b,i) => {
+    b.disabled = true;
+
+    if (i === item.c) {
+      b.style.background = '#245b36';
+    } else if (i === choice) {
+      b.style.background = '#713333';
+    }
+  });
+
+  if (choice === item.c) {
+    const prize = rewards[index];
+
+    points += prize;
+    earned += prize;
+
+    document.getElementById('message').textContent =
+      `Правильно! +${prize} балів 🏆`;
+  } else {
+    document.getElementById('message').textContent =
+      'Не зовсім! Правильна відповідь підсвічена. Переходимо далі.';
+  }
+
+  updateBalance();
+
+  document.getElementById('progressBar').style.width =
+    `${((index+1)/current.length)*100}%`;
+
+  document.getElementById('next').textContent =
+    index === current.length-1
+      ? 'Завершити вікторину'
+      : 'Наступний рівень →';
+
+  document.getElementById('next').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  index++;
+
+  if (index < current.length) {
+    renderQuestion();
+    return;
+  }
+
+  hideAll();
+
+  document.getElementById('finish').classList.remove('hidden');
+
+  document.getElementById('finishText').textContent =
+    `Ти завершив усі 10 рівнів і заробив ${earned} балів. Твій загальний баланс — ${points} балів.`;
+
+  updateBalance();
+}
+
+function openSlot(key) {
+  activeSlot = key;
+
+  const data = slotData[key];
+
+  document.getElementById('slotTitle').textContent = data.title;
+  document.getElementById('reel1').textContent = data.symbols[0];
+  document.getElementById('reel2').textContent = data.symbols[1];
+  document.getElementById('reel3').textContent = data.symbols[2];
+
+  document.getElementById('fact').textContent =
+    'Натисни кнопку, щоб витратити 25 балів і відкрити факт.';
+
+  document.getElementById('slotMessage').textContent = '';
+
+  document.getElementById('spinButton').disabled = false;
+  document.getElementById('spinButton').textContent =
+    'КРУТИТИ — 25 БАЛІВ';
+
+  hideAll();
+
+  document.getElementById('slotGame').classList.remove('hidden');
+
+  updateBalance();
+}
+
+function spinSlot() {
+  if (slotBusy) return;
+
+  const button = document.getElementById('spinButton');
+  const message = document.getElementById('slotMessage');
+
+  if (points < SPIN_COST) {
+    message.textContent =
+      `Не вистачає балів. Потрібно ще ${SPIN_COST-points}. Зароби їх у вікторині!`;
+    return;
+  }
+
+  points -= SPIN_COST;
+  updateBalance();
+
+  slotBusy = true;
+
+  button.disabled = true;
+  button.textContent = 'БАРАБАНИ КРУТЯТЬСЯ...';
+
+  message.textContent =
+    `Списано ${SPIN_COST} балів. Відкриваємо картку!`;
+
+  const data = slotData[activeSlot];
+  const reels = [1,2,3].map(n =>
+    document.getElementById('reel'+n)
+  );
+
+  const fact = document.getElementById('fact');
+
+  fact.textContent = 'Барабани обертаються...';
+
+  reels.forEach(r => r.classList.add('spinning'));
+
+  let ticks = 0;
+
+  const timer = setInterval(() => {
+
+    reels.forEach(r => {
+      r.textContent =
+        data.symbols[Math.floor(Math.random()*data.symbols.length)];
+    });
+
+    ticks++;
+
+    if (ticks >= 14) {
+      clearInterval(timer);
+
+      reels.forEach(r => r.classList.remove('spinning'));
+
+      reels.forEach(r => {
+        r.textContent =
+          data.symbols[Math.floor(Math.random()*data.symbols.length)];
+      });
+
+      fact.textContent =
+        data.facts[Math.floor(Math.random()*data.facts.length)];
+
+      message.textContent =
+        'Картку відкрито! Нові бали можна заробити у вікторині.';
+
+      button.disabled = false;
+      button.textContent = 'КРУТИТИ ЩЕ РАЗ — 25 БАЛІВ';
+
+      slotBusy = false;
+    }
+
+  },100);
+}
+
+updateBalance();
+
+</script>
+</body>
+</html>
